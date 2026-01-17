@@ -1,0 +1,14 @@
+export { default as LandingPageStructure } from './LandingPageStructure';
+export { default as HeroSection } from './HeroSection';
+export { default as FeaturesSection } from './FeaturesSection';
+export { default as TestimonialsSection } from './TestimonialsSection';
+export { default as CTASection } from './CTASection';
+export { default as ScrollSection } from './ScrollSection';
+export { default as ParallaxBackground } from './ParallaxBackground';
+export { default as StickySection } from './StickySection';
+export { default as ScrollProgress } from './ScrollProgress';
+export { default as CountingSection } from './CountingSection';
+export { default as SystemIntegrationSection } from './BooksyIntegrationSection';
+export { default as ProcessSection } from './ProcessSection';
+export { default as ComparisonSection } from './ComparisonSection';
+export { default as BlogSection } from './BlogSection'; 

@@ -1,0 +1,183 @@
+"use client";
+
+import { motion, useScroll, useTransform } from "framer-motion";
+import { useRef } from "react";
+import Image from "next/image";
+
+const FeatureCard = ({
+  feature,
+  index,
+  mainWrapper,
+}: {
+  feature: { image: string; title: string; description: string };
+  index: number;
+  mainWrapper: React.RefObject<HTMLDivElement>;
+}) => {
+  const { scrollYProgress: cardProgress } = useScroll({
+    target: mainWrapper,
+    offset: [`${index * 0.15} start`, `${index * 0.15 + 0.2} end`],
+  });
+
+  const cardX = useTransform(
+    cardProgress,
+    [0, 0.3, 0.7],
+    [index % 2 === 0 ? -100 : 100, 0, 0]
+  );
+
+  const cardOpacity = useTransform(
+    cardProgress,
+    [0, 0.2, 0.8, 1],
+    [0, 1, 1, 0]
+  );
+
+  const cardScale = useTransform(cardProgress, [0, 0.3, 0.7], [0.9, 1, 1]);
+
+  return (
+    <motion.div
+      style={{
+        x: cardX,
+        opacity: cardOpacity,
+        scale: cardScale,
+      }}
+      className="sticky top-[40vh]"
+    >
+      <div className="bg-white/90 backdrop-blur-sm rounded-2xl p-8 shadow-xl border border-white/30 hover:shadow-2xl transition-all duration-300 max-w-4xl mx-auto">
+        <div className="flex flex-col md:flex-row gap-8">
+          <div className="relative aspect-video w-full md:w-1/2 rounded-lg overflow-hidden">
+            <Image
+              src={feature.image}
+              alt={feature.title}
+              width={400}
+              height={225}
+              className="w-full h-full object-cover"
+              priority={index < 2}
+            />
+          </div>
+          <div className="flex flex-col justify-center md:w-1/2">
+            <h3 className="text-xl font-semibold mb-4 text-gray-800">
+              {feature.title}
+            </h3>
+            <p className="text-gray-600 leading-relaxed">
+              {feature.description}
+            </p>
+          </div>
+        </div>
+      </div>
+    </motion.div>
+  );
+};
+
+const FeaturesSection = () => {
+  const mainWrapper = useRef<HTMLDivElement>(null);
+  const { scrollYProgress } = useScroll({
+    target: mainWrapper,
+    offset: ["start end", "end start"],
+  });
+
+  // Text animations
+  const titleOpacity = useTransform(
+    scrollYProgress,
+    [0, 0.1, 0.9, 1],
+    [0, 1, 1, 0]
+  );
+  const titleY = useTransform(scrollYProgress, [0, 0.1], [100, 0]);
+  const titleScale = useTransform(scrollYProgress, [0, 0.1], [0.8, 1]);
+
+  const subtitleOpacity = useTransform(
+    scrollYProgress,
+    [0.05, 0.15, 0.85, 0.95],
+    [0, 1, 1, 0]
+  );
+  const subtitleY = useTransform(scrollYProgress, [0.05, 0.15], [50, 0]);
+
+  const features = [
+    {
+      image: "/LandingImages/1.jpg",
+      title: "Szybka Implementacja",
+      description: "Gotowy system w 1–3 dni. Integracja bez kodowania.",
+    },
+    {
+      image: "/LandingImages/2.jpg",
+      title: "Nowoczesny, responsywny design",
+      description: "Działa na każdej przeglądarce i urządzeniu.",
+    },
+    {
+      image: "/LandingImages/3.jpg",
+      title: "Bezpieczna architektura danych",
+      description: "Zgodność z RODO, szyfrowanie danych klientów.",
+    },
+    {
+      image: "/LandingImages/4.jpg",
+      title: "Wbudowana analityka rezerwacji",
+      description: "Sprawdź, kto, kiedy i jak często rezerwuje.",
+    },
+    {
+      image: "/LandingImages/5.jpg",
+      title: "Wsparcie na każdym etapie",
+      description: "Zespół dostępny 7 dni w tygodniu.",
+    },
+    {
+      image: "/LandingImages/6.jpg",
+      title: "Gotowość na ruch",
+      description:
+        "Utrzymanie 99.9% uptime nawet przy dużej liczbie rezerwacji.",
+    },
+  ];
+
+  return (
+    <section className="relative min-h-screen bg-gradient-to-br from-blue-50 via-cyan-50 to-pink-50">
+      {/* Background shapes */}
+      <div className="absolute inset-0">
+        <div className="shape-grid"></div>
+        <div className="shape-wave"></div>
+        <div className="shape-wave"></div>
+        <div className="shape-circle"></div>
+        <div className="shape-dots"></div>
+        <div className="shape-dots"></div>
+      </div>
+
+      {/* Main content wrapper */}
+      <div className="relative z-10" ref={mainWrapper}>
+        <div className="container mx-auto px-4 py-20">
+          {/* Section Title */}
+          <motion.div
+            className="text-center mb-16 sticky top-20"
+            style={{
+              opacity: titleOpacity,
+              y: titleY,
+              scale: titleScale,
+            }}
+          >
+            <h2 className="text-4xl md:text-5xl lg:text-6xl font-bold mb-6 bg-gradient-to-r from-blue-600 to-cyan-500 bg-clip-text text-transparent">
+              Dlaczego Rezerwacyjnie.pl?
+            </h2>
+            <motion.p
+              className="text-xl text-zinc-800 max-w-3xl mx-auto"
+              style={{
+                opacity: subtitleOpacity,
+                y: subtitleY,
+              }}
+            >
+              Platforma zaprojektowana z myślą o szybkim uruchomieniu i
+              maksymalnej efektywności Twojego biznesu.
+            </motion.p>
+          </motion.div>
+
+          {/* Features Container */}
+          <div className="space-y-[25vh]">
+            {features.map((feature, index) => (
+              <FeatureCard
+                key={index}
+                feature={feature}
+                index={index}
+                mainWrapper={mainWrapper}
+              />
+            ))}
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+};
+
+export default FeaturesSection;
